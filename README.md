@@ -124,6 +124,7 @@ A página correspondente deve usar o slug `meu-servico` e conter o shortcode do 
 
 - `[intranet_servicos]` — exibe a grade de serviços. Aceita `grupo`, `destaques` e `limite`.
   - Exemplo: `[intranet_servicos grupo="municipio" limite="6"]`
+  - Para a página **Central de Serviços** (`/servicos/`), crie uma página com slug `servicos` e adicione o shortcode `[intranet_servicos]` no conteúdo. (Na home, o hub é renderizado automaticamente pelo tema quando habilitado.)
 - `[temperatura]` — exibe a previsão do tempo para Três Corações.
 - `[proximo_pagamento]` — exibe o banner do próximo pagamento.
 
