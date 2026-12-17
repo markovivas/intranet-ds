@@ -1,10 +1,12 @@
 <?php
 /**
- * Intranet Corporativa Moderna - Tema WordPress
+ * Intranet Institucional - Design System
  *
- * @package Intranet3C
- * @author Marco Antonio Vivas
- * @link https://marcovivas.com/
+ * Tema WordPress para intranet corporativa, baseado em Design System próprio.
+ *
+ * @package IntranetDS
+ * @author  Marco Antonio Vivas
+ * @link    https://marcovivas.com/
  */
 
 if (!defined('ABSPATH')) {

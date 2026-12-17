@@ -1,5 +1,8 @@
 # Intranet DS — Design System
 
+**Versão:** 3.0.0  
+**Autor:** Marco Antonio Vivas
+
 Tema institucional da intranet da Prefeitura Municipal de Três Corações. O layout
 foi pensado como um **painel de serviços para o servidor**: a home reúne atalhos,
 serviços, notícias, avisos e indicadores, e cada plugin ativo ganha uma página
