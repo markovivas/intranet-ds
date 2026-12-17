@@ -1,111 +1,110 @@
 # Intranet DS — Design System
 
 **Versão:** 3.0.0  
-**Autor:** Marco Antonio Vivas
+**Autor:** [Marco Antonio Vivas](https://marcovivas.com/)
 
-Tema institucional da intranet da Prefeitura Municipal de Três Corações. O layout
-foi pensado como um **painel de serviços para o servidor**: a home reúne atalhos,
-serviços, notícias, avisos e indicadores, e cada plugin ativo ganha uma página
-interna padronizada.
+Tema WordPress institucional para intranet corporativa, construído sobre um Design System próprio com tokens e componentes reutilizáveis. O layout foi pensado como um painel de serviços para o servidor: a home reúne atalhos, serviços, notícias, avisos e indicadores, enquanto as páginas internas seguem um padrão visual consistente.
 
-## Recursos principais
+## Visão geral
 
-- Home em formato de dashboard: hero com saudação contextual, acessos rápidos,
-  grade de serviços, atalhos, notícias, avisos, métricas e painel lateral.
-- Catálogo único de serviços em `inc/services.php`, usado pela home, pelo hub
-  `/servicos/`, pelas abas das páginas internas e pelo rodapé.
-- Páginas internas com hero, breadcrumbs, abas de navegação entre serviços e
-  área de conteúdo em card.
-- Integração automática com os plugins ativos: ramais, arquivos, eventos,
-  helpdesk, assinatura de e-mail, patrimônio, transporte, coleta seletiva,
-  adoção de pets, autoridades e linhas telefônicas.
-- Meus chamados, documentos recentes e aniversariantes do dia no painel lateral.
-- Rodapé institucional com navegação, serviços, suporte e link para o portal
-  oficial.
-- Acessibilidade: alto contraste, ajuste de fonte, foco visível, `inert` no menu
-  off-canvas fechado e respeito a `prefers-reduced-motion`.
-- Controle de acesso: visitantes vão para o login; não administradores não
-  acessam o `wp-admin` (exceto o próprio perfil) e não veem a barra de admin.
-- Meta description básica gerada pelo tema quando não há plugin de SEO ativo.
+O tema oferece uma experiência de intranet moderna e acessível, com navegação clara, identidade visual padronizada e integração com os módulos utilizados pela equipe. A camada visual é baseada em tokens `--ds-*` e componentes `ds-*`, o que facilita manutenção, evolução e consistência entre páginas.
 
-## Estrutura relevante
+## Principais recursos
+
+- **Home em formato de dashboard**: hero com saudação contextual, acessos rápidos, grade de serviços, notícias, avisos, métricas e painel lateral.
+- **Catálogo central de serviços**: definido em `inc/services.php` e reutilizado pela home, pelo hub `/servicos/`, pelas abas das páginas internas e pelo rodapé.
+- **Páginas internas padronizadas**: hero, breadcrumbs, navegação por abas entre serviços e área de conteúdo em card.
+- **Integração com plugins ativos**: ramais, arquivos, eventos, helpdesk, assinatura de e-mail, patrimônio, transporte, coleta seletiva, adoção de pets, autoridades e linhas telefônicas.
+- **Painel do servidor**: meus chamados, documentos recentes e aniversariantes do dia.
+- **Rodapé institucional**: navegação, serviços, suporte e link para o portal oficial.
+- **Acessibilidade**: alto contraste, ajuste de fonte, foco visível, `inert` no menu off-canvas fechado e respeito a `prefers-reduced-motion`.
+- **Controle de acesso**: visitantes são direcionados ao login; usuários não administradores não acessam o `wp-admin` (exceto o perfil) e não veem a barra administrativa.
+- **SEO básico**: meta description gerada pelo tema quando não há plugin de SEO ativo.
+
+## Estrutura do projeto
 
 ```text
-intranet-3c/
+intranet-ds/
 ├── assets/
 │   ├── css/
-│   │   ├── admin-profile.css
-│   │   ├── customizer-atalhos.css
-│   │   ├── intranet-ds.css        # camada visual baseada no Design System
-│   │   └── login-custom.css
+│   │   ├── admin-profile.css         # estilos do perfil no wp-admin
+│   │   ├── customizer-atalhos.css    # estilos do personalizador de atalhos
+│   │   ├── customizer-services.css   # estilos do personalizador de serviços
+│   │   ├── intranet-ds.css           # camada visual baseada no Design System
+│   │   ├── intranet-pro.css          # complementos visuais do tema
+│   │   └── login-custom.css          # tela de login personalizada
 │   └── js/
 │       ├── customizer-atalhos.js
-│       ├── ds-components.js       # modais, abas e grupos alternáveis do DS
-│       ├── intranet-features.js   # busca, acessibilidade e drawer
+│       ├── customizer-services.js
+│       ├── ds-components.js          # modais, abas e grupos alternáveis do DS
+│       ├── intranet-features.js      # busca, acessibilidade e drawer
 │       └── mobile-menu.js
 ├── design-system/
-│   ├── components.css             # biblioteca de componentes ds-*
-│   ├── design-tokens.css          # tokens --ds-* (fonte da verdade)
-│   ├── design-system.md           # documentação central
-│   └── ui-kit.html                # catálogo interativo e JS de referência
+│   ├── components.css                # biblioteca de componentes ds-*
+│   ├── design-tokens.css             # tokens --ds-* (fonte da verdade)
+│   ├── design-system.md              # documentação do Design System
+│   └── ui-kit.html                   # catálogo interativo de referência
 ├── inc/
-│   ├── atalhos.php
-│   ├── auth-profile.php
-│   ├── cpt-metricas.php
-│   ├── customizer.php
-│   ├── dashboard.php             # cards da home (chamados, documentos, avisos)
-│   ├── helpers.php
-│   ├── payment.php
-│   ├── services.php              # catálogo e renderização dos serviços
-│   ├── setup.php
-│   └── weather.php
+│   ├── atalhos.php                   # atalhos rápidos da home
+│   ├── auth-profile.php              # acesso, login, perfil e segurança
+│   ├── cpt-metricas.php              # CPT e metaboxes de métricas
+│   ├── customizer.php                # opções do Personalizador
+│   ├── dashboard.php                 # cards do painel (chamados, documentos, avisos)
+│   ├── helpers.php                   # funções utilitárias
+│   ├── payment.php                   # banner de próximo pagamento
+│   ├── services.php                  # catálogo e renderização de serviços
+│   ├── setup.php                     # suporte do tema, menus e enfileiramento
+│   └── weather.php                   # previsão do tempo
 ├── template-parts/
 │   ├── content.php
 │   ├── content-card.php
 │   └── related-posts.php
 ├── tools/
-│   └── setup-intranet.php        # instalador idempotente da intranet
+│   └── setup-intranet.php            # instalador idempotente da intranet
+├── 404.php
 ├── all-news.php
-├── front-page.php
-├── page.php
+├── archive.php
+├── category.php
 ├── footer.php
+├── front-page.php
 ├── functions.php
 ├── header.php
 ├── index.php
-├── single.php
+├── page.php
+├── page-fullscreen.php
+├── search.php
 ├── sidebar.php
-├── style.css
+├── single.php
+├── style.css                         # metadados do tema WordPress
 └── README.md
 ```
 
 ## Instalação
 
-1. Copie o tema para `wp-content/themes/intranet-3c`.
+1. Copie a pasta do tema para `wp-content/themes/intranet-ds`.
 2. Ative o tema em **Aparência → Temas**.
-3. Rode o instalador dentro do container do WordPress:
+3. Execute o instalador dentro do container do WordPress:
 
    ```powershell
-   docker exec wordpress_app php /var/www/html/wp-content/themes/intranet-3c/tools/setup-intranet.php
+   docker exec wordpress_app php /var/www/html/wp-content/themes/intranet-ds/tools/setup-intranet.php
    ```
 
    O script é idempotente e:
-   - configura título, descrição, fuso e permalinks `/%%postname%%/`;
+   - configura título, descrição, fuso horário e permalinks (`/%postname%/`);
    - cria/atualiza as páginas de serviços e a página de notícias;
    - cria a categoria **Avisos** e um post de boas-vindas;
-   - monta o menu principal com os 17 itens;
-   - grava os 11 atalhos da home;
+   - monta o menu principal;
+   - grava os atalhos da home;
    - cria o usuário de teste `intranet.teste` (senha `Teste@Intranet2026`).
-4. Confirme que o `.htaccess` tem o bloco padrão do WordPress. Se o servidor não
-   tiver permissão de escrita, copie as regras de `# BEGIN WordPress` manualmente.
+
+4. Confirme que o `.htaccess` possui o bloco padrão do WordPress. Se o servidor não tiver permissão de escrita, copie manualmente as regras de `# BEGIN WordPress`.
 5. Acesse `http://localhost:9081` e faça login.
 
-> O usuário de teste é apenas para validação local. Remova-o ou troque a senha
-> antes de publicar a intranet.
+> O usuário de teste é apenas para validação local. Remova-o ou troque a senha antes de publicar a intranet.
 
 ## Catálogo de serviços
 
-Para adicionar um serviço, edite `intranet_services()` em `inc/services.php` e
-informe:
+Para adicionar um novo serviço, edite `intranet_services()` em `inc/services.php`:
 
 ```php
 'meu-servico' => array(
@@ -119,47 +118,41 @@ informe:
 ),
 ```
 
-A página correspondente deve ter o slug `meu-servico` e conter o shortcode do
-plugin. O item só aparece automaticamente se a página estiver publicada e o
-shortcode existir.
+A página correspondente deve usar o slug `meu-servico` e conter o shortcode do plugin. O item só aparece automaticamente quando a página está publicada e o shortcode existe.
 
 ## Shortcodes do tema
 
-- `[intranet_servicos]` — grade de serviços. Aceita `grupo`, `destaques` e
-  `limite`: `[intranet_servicos grupo="municipio" limite="6"]`.
-- `[temperatura]` — previsão do tempo para Três Corações.
-- `[proximo_pagamento]` — banner do próximo pagamento.
+- `[intranet_servicos]` — exibe a grade de serviços. Aceita `grupo`, `destaques` e `limite`.
+  - Exemplo: `[intranet_servicos grupo="municipio" limite="6"]`
+- `[temperatura]` — exibe a previsão do tempo para Três Corações.
+- `[proximo_pagamento]` — exibe o banner do próximo pagamento.
 
 ## Personalização
 
-- Ajuste os textos do hero em **Aparência → Personalizar**.
-- A camada visual do front-end é `assets/css/intranet-ds.css`, construída sobre
-  `design-system/design-tokens.css` e `design-system/components.css`. Use tokens
-  `--ds-*` e classes `ds-*`; evite cores soltas.
-- Para mudar a ordem dos blocos da home, edite `front-page.php`.
-- Para mudar os cards do painel lateral, edite `inc/dashboard.php`.
+- Ajuste textos e opções do hero em **Aparência → Personalizar**.
+- A camada visual principal do front-end está em `assets/css/intranet-ds.css`, construída sobre `design-system/design-tokens.css` e `design-system/components.css`.
+- Prefira tokens `--ds-*` e classes `ds-*` em vez de cores e estilos soltos.
+- Para alterar a ordem dos blocos da home, edite `front-page.php`.
+- Para alterar os cards do painel lateral, edite `inc/dashboard.php`.
 
 ## Design System
 
-O tema consome a biblioteca local da Prefeitura em `design-system/`:
+O tema consome a biblioteca local em `design-system/`:
 
 - `ds-tokens` e `ds-components` são enfileirados em `inc/setup.php`, nessa ordem;
-- `intranet-ds.css` aplica os componentes ao layout da intranet;
-- `assets/js/ds-components.js` portou de `ui-kit.html` os comportamentos de
-  modais nativos, abas (`[data-tabs]`) e grupos alternáveis (`[data-toggle-group]`);
-- o modo de alto contraste remapeia os tokens `--ds-*` em `body.alto-contraste`;
-- ícones continuam em Font Awesome;
-- login e `wp-admin` mantêm seus estilos próprios (`login-custom.css` e
-  `admin-profile.css`).
+- `assets/css/intranet-ds.css` aplica os componentes ao layout da intranet;
+- `assets/js/ds-components.js` concentra comportamentos de modais, abas (`[data-tabs]`) e grupos alternáveis (`[data-toggle-group]`);
+- o modo de alto contraste remapeia tokens `--ds-*` em `body.alto-contraste`;
+- ícones utilizam Font Awesome;
+- login e `wp-admin` mantêm estilos próprios (`login-custom.css` e `admin-profile.css`).
 
 ## Controle de acesso
 
-- Visitantes não autenticados são redirecionados para o login.
-- Administradores vão para `/wp-admin` após o login.
-- Demais usuários vão para a home, não veem a barra de administração e só podem
-  acessar `profile.php` no painel.
-- Uploads de avatar e edição de e-mail no perfil são liberados para assinantes.
+- Visitantes não autenticados são redirecionados para a tela de login.
+- Administradores são direcionados para `/wp-admin` após o login.
+- Demais usuários acessam a home, não visualizam a barra administrativa e têm acesso apenas ao `profile.php` no painel.
+- Upload de avatar e edição de e-mail no perfil são liberados para assinantes.
 
 ## Créditos
 
-Desenvolvido por Marco Antonio Vivas — https://marcovivas.com/
+Desenvolvido por [Marco Antonio Vivas](https://marcovivas.com/).
