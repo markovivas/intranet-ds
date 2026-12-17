@@ -9,17 +9,14 @@ get_header();
 ?>
 
 <main id="main-content" class="intranet-page">
-    <header class="page-hero page-hero--simple ds-page-header-wrap">
-        <div class="ds-container container">
-            <div class="page-hero-copy ds-page-header">
-                <div class="ds-page-header__main">
-                    <p class="ds-page-header__eyebrow"><?php esc_html_e('Publicações', 'intranet'); ?></p>
-                    <h1 class="ds-h1 ds-page-header__title"><?php esc_html_e('Notícias', 'intranet'); ?></h1>
-                    <p class="ds-page-header__description"><?php esc_html_e('Acompanhe as publicações e comunicados internos da administração.', 'intranet'); ?></p>
-                </div>
-            </div>
-        </div>
-    </header>
+    <?php
+    get_template_part('template-parts/page-hero', null, array(
+        'eyebrow'     => __('Publicações', 'intranet'),
+        'title'       => __('Notícias', 'intranet'),
+        'description' => __('Acompanhe as publicações e comunicados internos da administração.', 'intranet'),
+        'variant'     => 'simple',
+    ));
+    ?>
 
     <div class="ds-container container">
         <div class="archive-layout">

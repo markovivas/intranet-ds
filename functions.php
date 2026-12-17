@@ -42,3 +42,6 @@ require_once get_template_directory() . '/inc/services.php';
 
 // 10. Componentes do painel do servidor (tickets, documentos, avisos)
 require_once get_template_directory() . '/inc/dashboard.php';
+
+// 11. Personalização do cabeçalho (hero) de páginas
+require_once get_template_directory() . '/inc/page-hero.php';

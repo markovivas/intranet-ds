@@ -1467,19 +1467,37 @@
 
   .widget, .footer-widget { min-width: 0; }
   /* ======================================================================
-     PAGE HERO (internas) / BREADCRUMBS
+     PAGE HERO / DS PAGE HEADER (internas)
      ====================================================================== */
+  .ds-page-hero,
+  .ds-page-header-wrap,
   .page-hero {
-    background: var(--ds-neutral-50);
-    border-bottom: var(--ds-border-width) solid var(--ds-color-border);
-    padding-block: var(--ds-space-8);
+    background: var(--ds-page-hero-bg, var(--ds-neutral-50));
+    border-bottom: var(--ds-border-width) solid var(--ds-page-hero-border, var(--ds-color-border));
+    padding-block: var(--ds-page-hero-padding-y, var(--ds-space-8));
+    color: var(--ds-page-hero-color, inherit);
   }
-  .page-hero-inner { display: flex; align-items: flex-start; gap: var(--ds-space-4); }
+  .ds-page-hero__inner,
+  .page-hero-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-space-4);
+  }
+  .ds-page-hero__icon,
   .page-hero-icon {
-    width: 3rem; height: 3rem; display: inline-grid; place-items: center; flex: 0 0 auto;
-    border-radius: var(--ds-radius-lg); background: var(--ds-color-primary-soft); color: var(--ds-color-primary); font-size: 1.25rem;
+    width: 3rem;
+    height: 3rem;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-page-hero-icon-bg, var(--ds-color-primary-soft));
+    color: var(--ds-page-hero-icon-color, var(--ds-color-primary));
+    font-size: 1.25rem;
   }
+  .ds-page-hero__body,
   .page-hero-copy { min-width: 0; }
+  .ds-page-hero__eyebrow,
   .page-hero .section-eyebrow,
   .section-eyebrow {
     margin: 0 0 var(--ds-space-2);
@@ -1487,10 +1505,56 @@
     font-weight: var(--ds-font-weight-bold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ds-color-primary-hover);
+    color: var(--ds-page-hero-eyebrow-color, var(--ds-color-primary-hover));
   }
-  .page-hero-copy h1 { margin: 0; font-size: var(--ds-font-size-3xl); font-weight: var(--ds-font-weight-bold); line-height: var(--ds-line-height-tight); letter-spacing: -0.02em; color: var(--ds-color-text); text-wrap: balance; }
-  .page-hero-copy p { margin: var(--ds-space-2) 0 0; font-size: var(--ds-font-size-md); color: var(--ds-color-text-secondary); line-height: var(--ds-line-height-relaxed); max-width: 48rem; }
+  .ds-page-hero__title,
+  .page-hero-copy h1 {
+    margin: 0;
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-line-height-tight);
+    letter-spacing: -0.02em;
+    color: var(--ds-page-hero-title-color, var(--ds-color-text));
+    text-wrap: balance;
+  }
+  .ds-page-hero__description,
+  .page-hero-copy p {
+    margin: var(--ds-space-2) 0 0;
+    font-size: var(--ds-font-size-md);
+    color: var(--ds-page-hero-description-color, var(--ds-color-text-secondary));
+    line-height: var(--ds-line-height-relaxed);
+    max-width: 48rem;
+  }
+  .ds-page-hero__description > :first-child { margin-top: 0; }
+  .ds-page-hero__description > :last-child { margin-bottom: 0; }
+  .ds-page-hero__meta {
+    margin: var(--ds-space-2) 0 0;
+    font-size: var(--ds-font-size-sm);
+    color: var(--ds-color-text-muted);
+  }
+  /* Espaçamento entre o hero e o conteúdo seguinte */
+  .ds-page-hero + .ds-container,
+  .ds-page-hero + .container,
+  .ds-page-header-wrap + .ds-container,
+  .ds-page-header-wrap + .container,
+  .page-hero + .ds-container,
+  .page-hero + .container {
+    margin-top: var(--ds-space-8);
+  }
+  /* Variantes */
+  .ds-page-hero--plain {
+    background: transparent;
+    border-bottom: 0;
+    padding-block: var(--ds-space-8) 0;
+  }
+  .ds-page-hero--compact {
+    padding-block: var(--ds-space-6);
+  }
+  .ds-page-hero--simple .ds-page-hero__title,
+  .ds-page-hero--compact .ds-page-hero__title { font-size: var(--ds-font-size-2xl); }
+  /* Aliases legado (compatibilidade com markup antigo) */
+  .ds-page-header__eyebrow { color: var(--ds-page-hero-eyebrow-color, var(--ds-color-primary-hover)); }
+  .ds-page-header__title { margin: 0; }
 
   /* Breadcrumbs (alias legado) */
   .breadcrumbs, .ds-breadcrumb { margin-bottom: var(--ds-space-4); }
@@ -1649,7 +1713,6 @@
   /* ======================================================================
      WRAPPERS DS (templates reescritos)
      ====================================================================== */
-  .ds-page-header-wrap { padding-block: var(--ds-space-8) 0; background: transparent; }
   .ds-breadcrumb-wrap { padding-block: var(--ds-space-4) 0; }
   .ds-pagination-wrap { margin-top: var(--ds-space-8); display: flex; justify-content: center; }
   .ds-pagination-wrap .navigation.pagination,

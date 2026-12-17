@@ -30,25 +30,14 @@ while (have_posts()) : the_post();
     ?>
 
     <main id="main-content" class="intranet-page">
-        <header class="page-hero ds-page-header-wrap">
-            <div class="ds-container container">
-                <div class="page-hero-inner ds-page-header">
-                    <div class="ds-page-header__main">
-                        <?php if (!empty($service['icon'])) : ?>
-                            <p class="page-hero-icon ds-page-header__eyebrow" aria-hidden="true">
-                                <i class="<?php echo esc_attr($service['icon']); ?>"></i>
-                            </p>
-                        <?php endif; ?>
-                        <div class="page-hero-copy">
-                            <h1 class="ds-h1 ds-page-header__title"><?php the_title(); ?></h1>
-                            <?php if (!empty($description)) : ?>
-                                <p class="ds-page-header__description"><?php echo esc_html($description); ?></p>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
+        <?php
+        get_template_part('template-parts/page-hero', null, array(
+            'title'       => get_the_title(),
+            'description' => $description,
+            'icon'        => !empty($service['icon']) ? $service['icon'] : '',
+            'post_id'     => $page_id,
+        ));
+        ?>
 
         <div class="ds-container container">
             <article id="post-<?php the_ID(); ?>" <?php post_class('page-content surface-content ds-card'); ?>>
