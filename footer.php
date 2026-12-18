@@ -6,27 +6,18 @@
  */
 
 $privacy_page = get_page_by_path('politica-de-privacidade');
-$official_url = get_theme_mod('footer_official_url', 'https://www.trescoracoes.mg.gov.br/');
-$footer_notice = get_theme_mod('footer_notice_text', __('Ambiente interno de acesso restrito.', 'intranet'));
-$footer_copyright = get_theme_mod('footer_copyright_text', '');
 ?>
 
 <footer class="footer-moderno ds-footer ds-footer--accent">
     <div class="ds-container container">
         <div class="footer-grid ds-footer__inner">
             <div class="footer-col footer-brand ds-footer__brand">
+                <span class="ds-footer__logo-wrap">
+                    <img class="ds-footer__logo" src="<?php echo esc_url(get_template_directory_uri() . '/design-system/logodti_negativa.png'); ?>" width="3508" height="956" alt="">
+                </span>
                 <div class="ds-footer__identity">
                     <p class="ds-footer__title"><?php bloginfo('name'); ?></p>
-                    <p class="footer-description ds-footer__meta">
-                        <?php
-                        $description = get_bloginfo('description');
-                        echo esc_html($description ? $description : __('Intranet interna da Prefeitura Municipal de Três Corações.', 'intranet'));
-                        ?>
-                    </p>
-                    <a class="footer-official ds-footer__meta" href="<?php echo esc_url($official_url); ?>" target="_blank" rel="noopener noreferrer">
-                        <i class="fas fa-globe" aria-hidden="true"></i>
-                        <?php esc_html_e('Portal oficial da Prefeitura', 'intranet'); ?>
-                    </a>
+                    <p class="ds-footer__meta"><?php esc_html_e('DTI — Departamento de Tecnologia da Informação', 'intranet'); ?></p>
                 </div>
             </div>
 
@@ -69,22 +60,6 @@ $footer_copyright = get_theme_mod('footer_copyright_text', '');
             </div>
         </div>
 
-        <div class="footer-bottom ds-footer__bottom">
-            <p>
-                <?php if (!empty($footer_copyright)) : ?>
-                    <?php echo esc_html($footer_copyright); ?>
-                <?php else : ?>
-                    &copy; <?php echo esc_html(date_i18n('Y')); ?> <?php bloginfo('name'); ?>.
-                    <?php esc_html_e('Todos os direitos reservados.', 'intranet'); ?>
-                <?php endif; ?>
-            </p>
-            <?php if (!empty($footer_notice)) : ?>
-                <p class="footer-bottom-meta ds-footer__meta">
-                    <i class="fas fa-lock" aria-hidden="true"></i>
-                    <?php echo esc_html($footer_notice); ?>
-                </p>
-            <?php endif; ?>
-        </div>
     </div>
 </footer>
 
