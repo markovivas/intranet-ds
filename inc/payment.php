@@ -183,8 +183,6 @@ function intranet_render_next_payment_banner() {
 
                 <h3 id="payment-title" class="pay-schedule__title"><?php echo esc_html($title); ?></h3>
 
-                <p class="pay-schedule__description"><?php echo esc_html($description); ?></p>
-
                 <div class="pay-schedule__note" role="note">
                     <span class="pay-schedule__note-icon" aria-hidden="true">
                         <i class="fas fa-circle-info"></i>
@@ -205,13 +203,6 @@ function intranet_render_next_payment_banner() {
                         <span class="pay-schedule__month"><?php echo esc_html($date['month']); ?></span>
                         <span class="pay-schedule__weekday"><?php echo esc_html($date['weekday']); ?></span>
                     </div>
-                </div>
-
-                <div class="pay-schedule__footer">
-                    <span class="pay-schedule__tag">
-                        <i class="fas fa-wallet" aria-hidden="true"></i>
-                        <span><?php esc_html_e('Pagamento / adiantamento', 'intranet'); ?></span>
-                    </span>
                 </div>
             </div>
         </div>

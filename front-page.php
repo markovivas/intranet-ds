@@ -220,7 +220,7 @@ $show_birthdays   = get_theme_mod('home_show_birthdays', true);
                 if ($show_metrics) :
                     $metrics_query = new WP_Query(array(
                         'post_type'      => 'metrica',
-                        'posts_per_page' => 4,
+                        'posts_per_page' => 3,
                         'post_status'    => 'publish',
                         'orderby'        => 'date',
                         'order'          => 'DESC',
