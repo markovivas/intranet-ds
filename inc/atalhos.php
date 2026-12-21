@@ -149,10 +149,20 @@ function intranet_render_atalhos_destaque() {
                 $target    = $is_ext ? ' target="_blank" rel="noopener noreferrer"' : '';
             ?>
                 <a href="<?php echo esc_url($url); ?>" class="atalho-destaque-card ds-quick-link"<?php echo $target; ?> role="listitem">
-                    <span class="atalho-destaque-icon ds-quick-link__icon" aria-hidden="true">
-                        <i class="<?php echo esc_attr($icon); ?>" aria-hidden="true"></i>
+                    <span class="atalho-destaque-flip">
+                        <span class="atalho-destaque-face atalho-destaque-face--front">
+                            <span class="atalho-destaque-icon ds-quick-link__icon" aria-hidden="true">
+                                <i class="<?php echo esc_attr($icon); ?>" aria-hidden="true"></i>
+                            </span>
+                            <span class="atalho-destaque-label ds-quick-link__label"><?php echo esc_html($label); ?></span>
+                        </span>
+                        <span class="atalho-destaque-face atalho-destaque-face--back" aria-hidden="true">
+                            <span class="atalho-destaque-icon ds-quick-link__icon" aria-hidden="true">
+                                <i class="<?php echo esc_attr($icon); ?>" aria-hidden="true"></i>
+                            </span>
+                            <span class="atalho-destaque-label ds-quick-link__label"><?php echo esc_html($label); ?></span>
+                        </span>
                     </span>
-                    <span class="atalho-destaque-label ds-quick-link__label"><?php echo esc_html($label); ?></span>
                 </a>
             <?php endforeach; ?>
         </div>

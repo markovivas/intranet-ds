@@ -74,7 +74,7 @@ function intranet_scripts() {
         'intranet-ds',
         get_template_directory_uri() . '/assets/css/intranet-ds.css',
         array('ds-components', 'google-fonts-inter', 'font-awesome'),
-        wp_get_theme()->get('Version')
+        wp_get_theme()->get('Version') . '.flip2'
     );
 
     // Google Fonts (Inter) - Enfileirado corretamente no head para evitar render-blocking
