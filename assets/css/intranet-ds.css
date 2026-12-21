@@ -753,13 +753,25 @@
   .calendar-widget-body th,
   .calendar-widget-body td { padding: var(--ds-space-2); text-align: center; border-bottom: var(--ds-border-width) solid var(--ds-color-border); }
   .calendar-widget-body th { color: var(--ds-color-text-muted); font-weight: var(--ds-font-weight-semibold); font-size: var(--ds-font-size-xs); }
-  .home-events { padding: 0 var(--ds-space-5) var(--ds-space-5); }
+  .home-events {
+    padding: var(--ds-space-5);
+    background: var(--ds-color-surface);
+    border: var(--ds-border-width) solid var(--ds-color-border);
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-shadow-sm);
+  }
   .home-events ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-3); }
   .home-events li { padding-bottom: var(--ds-space-3); border-bottom: var(--ds-border-width) solid var(--ds-color-border); font-size: var(--ds-font-size-sm); }
   .home-events li:last-child { border-bottom: 0; padding-bottom: 0; }
 
   /* Eventos (lista lateral legada) */
   .proximos-eventos-box { background: transparent; }
+  .proximos-eventos-box > h4 {
+    margin: 0 0 var(--ds-space-4);
+    font-size: var(--ds-font-size-lg);
+    font-weight: var(--ds-font-weight-semibold);
+    color: var(--ds-color-text);
+  }
   .proximos-eventos-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .proximos-eventos-lista li { display: flex; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-3) 0; border-bottom: var(--ds-border-width) solid var(--ds-color-border); }
   .proximos-eventos-lista li:last-child { border-bottom: 0; }
