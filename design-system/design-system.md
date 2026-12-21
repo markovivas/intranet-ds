@@ -715,6 +715,38 @@ Mensagem persistente na própria página, com ícone, título opcional e corpo.
 
 Não use cor nem seta sozinhas para indicar melhora ou piora: escreva a comparação (“12% em relação ao mês anterior”, “mais rápido que em novembro”).
 
+**Indicadores compactos** (`.ds-indicator-group` + `.ds-indicator`): grupo plano para resumo rápido de métricas, sem cartão individual por item. Use quando o contexto já está dentro de um card/seção e o objetivo é reduzir altura.
+
+| Classe | Papel |
+|---|---|
+| `.ds-indicator-group` | Container em grid horizontal (`auto-fit`), compacto, com `gap` reduzido |
+| `.ds-indicator` | Item com conteúdo centralizado |
+| `.ds-indicator__value` | Número em destaque (24 px, bold, `tabular-nums`) |
+| `.ds-indicator__label` | Legenda curta, menor e muted |
+| `.ds-indicator--danger` / `--warning` / `--success` / `--info` | Cor semântica do valor |
+| `.ds-indicator-group--divided` | Variante com divisórias verticais entre os itens |
+
+```html
+<div class="ds-indicator-group" aria-label="Resumo de chamados">
+  <div class="ds-indicator">
+    <strong class="ds-indicator__value">12</strong>
+    <span class="ds-indicator__label">Total</span>
+  </div>
+  <div class="ds-indicator ds-indicator--danger">
+    <strong class="ds-indicator__value">3</strong>
+    <span class="ds-indicator__label">Abertos</span>
+  </div>
+  <div class="ds-indicator ds-indicator--warning">
+    <strong class="ds-indicator__value">4</strong>
+    <span class="ds-indicator__label">Em andamento</span>
+  </div>
+  <div class="ds-indicator ds-indicator--success">
+    <strong class="ds-indicator__value">5</strong>
+    <span class="ds-indicator__label">Resolvidos</span>
+  </div>
+</div>
+```
+
 ### 7.7 Tabelas
 
 **Finalidade:** exibir dados tabulares com cabeçalho distinto, alinhamento por tipo e rolagem horizontal contida.

@@ -1362,6 +1362,52 @@
     color: var(--ds-color-text-secondary);
   }
 
+  /* Grupo de indicadores compacto (plano, sem cartão individual) */
+  .ds-indicator-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    gap: var(--ds-space-3);
+    align-items: start;
+  }
+
+  .ds-indicator {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .ds-indicator__value {
+    display: block;
+    margin: 0;
+    font-size: var(--ds-font-size-2xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ds-color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ds-indicator__label {
+    display: block;
+    margin: 0.1875rem 0 0;
+    font-size: 0.6875rem;
+    font-weight: var(--ds-font-weight-medium);
+    line-height: 1.4;
+    color: var(--ds-color-text-muted);
+  }
+
+  .ds-indicator--danger .ds-indicator__value { color: var(--ds-color-danger); }
+  .ds-indicator--warning .ds-indicator__value { color: var(--ds-color-warning); }
+  .ds-indicator--success .ds-indicator__value { color: var(--ds-color-success); }
+  .ds-indicator--info .ds-indicator__value { color: var(--ds-color-info); }
+
+  .ds-indicator-group--divided {
+    gap: 0;
+  }
+
+  .ds-indicator-group--divided .ds-indicator + .ds-indicator {
+    border-left: var(--ds-border-width) solid var(--ds-color-border);
+  }
+
   /* ------------------------------------------------------------------------
      TABELAS
      ------------------------------------------------------------------------ */

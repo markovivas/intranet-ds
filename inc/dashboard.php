@@ -99,30 +99,37 @@ function intranet_render_my_tickets_card() {
         </header>
 
         <div class="ds-card__body">
-        <div class="ticket-stats">
-            <span class="ticket-stat ds-badge">
+        <div class="ticket-stats" aria-label="<?php esc_attr_e('Resumo de chamados', 'intranet'); ?>">
+            <div class="ticket-stat">
                 <strong><?php echo esc_html($counts['total']); ?></strong>
-                <?php esc_html_e('Total', 'intranet'); ?>
-            </span>
-            <span class="ticket-stat ticket-stat--open ds-badge ds-badge--warning">
+                <span><?php esc_html_e('Total', 'intranet'); ?></span>
+            </div>
+            <div class="ticket-stat ticket-stat--open">
                 <strong><?php echo esc_html($counts['aberto']); ?></strong>
-                <?php esc_html_e('Abertos', 'intranet'); ?>
-            </span>
-            <span class="ticket-stat ticket-stat--progress ds-badge ds-badge--info">
+                <span><?php esc_html_e('Abertos', 'intranet'); ?></span>
+            </div>
+            <div class="ticket-stat ticket-stat--progress">
                 <strong><?php echo esc_html($counts['andamento']); ?></strong>
-                <?php esc_html_e('Andamento', 'intranet'); ?>
-            </span>
-            <span class="ticket-stat ticket-stat--done ds-badge ds-badge--success">
+                <span><?php esc_html_e('Andamento', 'intranet'); ?></span>
+            </div>
+            <div class="ticket-stat ticket-stat--done">
                 <strong><?php echo esc_html($counts['resolvido']); ?></strong>
-                <?php esc_html_e('Resolvidos', 'intranet'); ?>
-            </span>
+                <span><?php esc_html_e('Resolvidos', 'intranet'); ?></span>
+            </div>
         </div>
 
         <?php if (empty($tickets)) : ?>
-            <p class="card-empty ds-empty__description">
-                <?php esc_html_e('Você ainda não abriu nenhum chamado. Precisa de ajuda? Fale com a equipe de TI.', 'intranet'); ?>
-            </p>
+            <div class="card-empty ticket-empty">
+                <i class="fas fa-inbox ticket-empty__icon" aria-hidden="true"></i>
+                <p class="ticket-empty__text"><?php esc_html_e('Nenhum chamado aberto.', 'intranet'); ?></p>
+            </div>
         <?php else : ?>
+            <div class="ticket-list-head" aria-hidden="true">
+                <span class="ticket-col-code"><?php esc_html_e('Código', 'intranet'); ?></span>
+                <span class="ticket-col-title"><?php esc_html_e('Chamado', 'intranet'); ?></span>
+                <span class="ticket-col-date"><?php esc_html_e('Data', 'intranet'); ?></span>
+                <span class="ticket-col-status"><?php esc_html_e('Status', 'intranet'); ?></span>
+            </div>
             <ul class="ticket-list">
                 <?php foreach ($tickets as $ticket) :
                     $status_terms = wp_get_object_terms($ticket->ID, 'ticket_status', array('fields' => 'names'));
@@ -133,16 +140,10 @@ function intranet_render_my_tickets_card() {
                 ?>
                     <li>
                         <a class="ticket-item" href="<?php echo esc_url(get_permalink($ticket)); ?>">
-                            <span class="ticket-item-main">
-                                <?php if ($ticket_code) : ?>
-                                    <span class="ticket-code"><?php echo esc_html($ticket_code); ?></span>
-                                <?php endif; ?>
-                                <span class="ticket-title"><?php echo esc_html(get_the_title($ticket)); ?></span>
-                                <span class="ticket-date"><?php echo esc_html(get_the_date('d/m/Y', $ticket)); ?></span>
-                            </span>
-                            <span class="ticket-status ticket-status--<?php echo esc_attr($status_class); ?>">
-                                <?php echo esc_html($status_name); ?>
-                            </span>
+                            <span class="ticket-code"><?php echo $ticket_code ? esc_html($ticket_code) : '&mdash;'; ?></span>
+                            <span class="ticket-title"><?php echo esc_html(get_the_title($ticket)); ?></span>
+                            <span class="ticket-date"><?php echo esc_html(get_the_date('d/m/Y', $ticket)); ?></span>
+                            <span class="ticket-status ticket-status--<?php echo esc_attr($status_class); ?>"><?php echo esc_html($status_name); ?></span>
                         </a>
                     </li>
                 <?php endforeach; ?>
