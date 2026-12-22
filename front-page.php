@@ -181,7 +181,7 @@ $show_birthdays   = get_theme_mod('home_show_birthdays', true);
                             <h3 id="latest-news-title"><?php esc_html_e('Últimas notícias', 'intranet'); ?></h3>
                             <p class="section-subtitle"><?php esc_html_e('Acompanhe os comunicados, novidades e publicações oficiais da prefeitura.', 'intranet'); ?></p>
                         </div>
-                        <a href="<?php echo esc_url(intranet_news_url()); ?>" class="ver-tudo">
+                        <a href="<?php echo esc_url(intranet_news_url()); ?>" class="ver-tudo ds-btn ds-btn--ghost ds-btn--sm">
                             <?php esc_html_e('Ver tudo', 'intranet'); ?>
                             <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
@@ -267,27 +267,43 @@ $show_birthdays   = get_theme_mod('home_show_birthdays', true);
             <aside class="home-side" aria-label="<?php esc_attr_e('Painel rápido', 'intranet'); ?>">
 
                 <?php if (shortcode_exists('mostra-calendario-widget')) : ?>
-                    <section class="intranet-card calendar-card" aria-labelledby="calendar-widget-title">
-                        <header class="card-header">
-                            <h3 id="calendar-widget-title">
-                                <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                <?php esc_html_e('Calendário', 'intranet'); ?>
-                            </h3>
-                            <a class="card-link" href="<?php echo esc_url(intranet_service_url('calendario')); ?>">
+                    <section class="intranet-card ds-card calendar-card" aria-labelledby="calendar-widget-title">
+                        <header class="card-header ds-card__header">
+                            <div class="ds-card__heading">
+                                <h3 id="calendar-widget-title" class="ds-card__title">
+                                    <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                                    <?php esc_html_e('Calendário', 'intranet'); ?>
+                                </h3>
+                            </div>
+                            <a class="card-link ds-btn ds-btn--ghost ds-btn--sm" href="<?php echo esc_url(intranet_service_url('calendario')); ?>">
                                 <?php esc_html_e('Abrir', 'intranet'); ?>
                                 <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
                         </header>
-                        <div class="calendar-widget-body">
+                        <div class="calendar-widget-body ds-card__body">
                             <?php echo do_shortcode('[mostra-calendario-widget]'); ?>
                         </div>
                     </section>
                 <?php endif; ?>
 
                 <?php if (shortcode_exists('mostra-prox-eventos')) : ?>
-                    <div class="home-events">
-                        <?php echo do_shortcode('[mostra-prox-eventos limit="4"]'); ?>
-                    </div>
+                    <section class="intranet-card ds-card home-events-card" aria-labelledby="home-events-title">
+                        <header class="card-header ds-card__header">
+                            <div class="ds-card__heading">
+                                <h3 id="home-events-title" class="ds-card__title">
+                                    <i class="far fa-calendar-check" aria-hidden="true"></i>
+                                    <?php esc_html_e('Próximos eventos', 'intranet'); ?>
+                                </h3>
+                            </div>
+                            <a class="card-link ds-btn ds-btn--ghost ds-btn--sm" href="<?php echo esc_url(intranet_service_url('calendario')); ?>">
+                                <?php esc_html_e('Ver todos', 'intranet'); ?>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </header>
+                        <div class="ds-card__body home-events-body">
+                            <?php echo do_shortcode('[mostra-prox-eventos limit="4"]'); ?>
+                        </div>
+                    </section>
                 <?php endif; ?>
 
                 <?php intranet_render_my_tickets_card(); ?>
