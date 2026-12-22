@@ -59,7 +59,10 @@
       <div class="user-menu">
         <?php if (is_user_logged_in()) :
           $current_user = wp_get_current_user();
-          $avatar_url = get_user_meta($current_user->ID, 'intranet_profile_photo', true);
+          $avatar_url = get_user_meta($current_user->ID, 'custom_avatar', true);
+          if (empty($avatar_url)) {
+            $avatar_url = get_user_meta($current_user->ID, 'intranet_profile_photo', true);
+          }
           if (empty($avatar_url)) {
             $avatar_url = get_avatar_url($current_user->ID, array('size' => 64));
           }
@@ -118,7 +121,10 @@
     <div class="drawer-body">
       <?php if (is_user_logged_in()) :
         $drawer_user = wp_get_current_user();
-        $drawer_avatar = get_user_meta($drawer_user->ID, 'intranet_profile_photo', true);
+        $drawer_avatar = get_user_meta($drawer_user->ID, 'custom_avatar', true);
+        if (empty($drawer_avatar)) {
+          $drawer_avatar = get_user_meta($drawer_user->ID, 'intranet_profile_photo', true);
+        }
         if (empty($drawer_avatar)) {
           $drawer_avatar = get_avatar_url($drawer_user->ID, array('size' => 80));
         }
