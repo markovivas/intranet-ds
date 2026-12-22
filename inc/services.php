@@ -484,9 +484,14 @@ class Intranet_Services_Repeater_Control extends WP_Customize_Control {
         </label>
         <div class="services-repeater">
             <ul class="services-repeater-list"></ul>
-            <button type="button" class="button button-primary services-add-item">
-                <span class="dashicons dashicons-plus-alt2"></span> Adicionar Novo Serviço
-            </button>
+            <div class="services-repeater-toolbar">
+                <button type="button" class="button button-primary services-add-item">
+                    <span class="dashicons dashicons-plus-alt2"></span> Adicionar Novo Serviço
+                </button>
+                <button type="button" class="button services-sort-alpha" title="Ordenar serviços em ordem alfabética (A–Z) pelo título">
+                    <span class="dashicons dashicons-sort"></span> Ordenar A–Z
+                </button>
+            </div>
         </div>
         <textarea class="services-repeater-value" <?php $this->link(); ?> hidden></textarea>
         <?php

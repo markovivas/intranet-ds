@@ -20,6 +20,7 @@
     var $list    = $control.find('.services-repeater-list');
     var $value   = $control.find('.services-repeater-value');
     var $addBtn  = $control.find('.services-add-item');
+    var $sortBtn = $control.find('.services-sort-alpha');
 
     function getData() {
       try {
@@ -155,6 +156,24 @@
     $addBtn.on('click', function (e) {
       e.preventDefault();
       addItem();
+    });
+
+    $sortBtn.on('click', function (e) {
+      e.preventDefault();
+      var items = getData().slice();
+      if (items.length < 2) {
+        return;
+      }
+      if (!confirm('Ordenar todos os serviços em ordem alfabética (A–Z) pelo título? A ordem manual atual será substituída.')) {
+        return;
+      }
+      items.sort(function (a, b) {
+        var la = (a && a.label ? String(a.label) : '').trim();
+        var lb = (b && b.label ? String(b.label) : '').trim();
+        return la.localeCompare(lb, 'pt-BR', { sensitivity: 'base', numeric: true });
+      });
+      setData(items);
+      render();
     });
 
     $list.on('click', '.services-remove-item', function (e) {

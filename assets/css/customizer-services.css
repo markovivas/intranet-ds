@@ -173,16 +173,34 @@
   color: #ffffff !important;
 }
 
+.services-repeater-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
 .services-add-item {
-  width: 100%;
-  margin-top: 10px !important;
+  flex: 1 1 180px;
   padding: 6px 12px !important;
   font-weight: 600 !important;
   text-align: center !important;
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 6px !important;
+}
+
+.services-sort-alpha {
+  flex: 0 0 auto;
+  padding: 6px 12px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap;
 }
 
 .services-repeater-empty {
